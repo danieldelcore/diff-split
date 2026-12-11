@@ -127,3 +127,38 @@ npm run test
 npm run lint
 npm run typecheck
 ```
+
+## Releasing
+
+Add a changeset with `npm run changeset` alongside changes that should ship.
+When it lands on `main`, GitHub Actions opens or updates a **Version Packages**
+PR with the version bump and changelog. Merge that PR to build, validate, and
+publish the CLI to npm. The Release workflow can also be run manually from
+GitHub Actions on `main` to retry a failed release.
+
+Publishing uses npm trusted publishing (OIDC), like precursor and trousers.
+There is no npm token to store or rotate in GitHub.
+
+### One-time setup
+
+The package must exist on npm before its trusted publisher can be configured.
+For the first release, run `npm ci`, `npm run validate`, and
+`npm publish --access public` locally while signed into the npm account that
+will own `diff-split`. Publishing may prompt for two-factor authentication.
+Subsequent releases go through Changesets.
+
+In the npm package settings, add a **GitHub Actions** trusted publisher:
+
+- Organization or user: `danieldelcore`
+- Repository: `diff-split`
+- Workflow filename: `release.yml`
+- Environment: leave blank
+- Allowed actions: enable direct publishing with `npm publish`
+
+See the [npm trusted publishing guide](https://docs.npmjs.com/trusted-publishers/).
+New publisher configurations must complete their first successful publish within
+two days, so configure this when the first automated release is ready.
+
+In the repository's **Settings > Actions > General > Workflow permissions**,
+enable **Allow GitHub Actions to create and approve pull requests** so Changesets
+can open its version PR.
