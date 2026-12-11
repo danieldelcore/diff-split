@@ -1,31 +1,39 @@
 name: Release
 
-permissions:
-  contents: write
-  pull-requests: write
-  id-token: write # Required for Trusted Publishing
-
 on:
   push:
     branches:
-      - master
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      deployments: write
+      pull-requests: write
+      id-token: write
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 24.x
-          registry-url: "https://registry.npmjs.org"
+          # Node 24.11.1 includes npm 11.6.2, which supports trusted publishing.
+          node-version: '>=24.11.1 <25'
       - run: npm ci
       - name: Create Release Pull Request or Publish
         uses: changesets/action@v1
         with:
+          version: npm run version:packages
           publish: npm run release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
