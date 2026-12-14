@@ -59,6 +59,25 @@ Default commit mode is `--no-verify` (because the assumption is your diff is alr
 
 ## Install
 
+Install from npm:
+
+```bash
+npm install -g git-diff-split
+diff-split --help
+```
+
+Or run without a global install:
+
+```bash
+npx git-diff-split --help
+```
+
+The npm package is named `git-diff-split`; the installed command is `diff-split`.
+
+### Run from source
+
+From a clone of this repository:
+
 ```bash
 npm install
 npm run build
@@ -141,10 +160,10 @@ There is no npm token to store or rotate in GitHub.
 
 ### One-time setup
 
-The package must exist on npm before its trusted publisher can be configured.
+The `git-diff-split` package must exist on npm before its trusted publisher can be configured.
 For the first release, run `npm ci`, `npm run validate`, and
 `npm publish --access public` locally while signed into the npm account that
-will own `diff-split`. Publishing may prompt for two-factor authentication.
+will own `git-diff-split`. Publishing may prompt for two-factor authentication.
 Subsequent releases go through Changesets.
 
 In the npm package settings, add a **GitHub Actions** trusted publisher:
