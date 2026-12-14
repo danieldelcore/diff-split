@@ -1,5 +1,5 @@
 {
-  "name": "diff-split",
+  "name": "git-diff-split",
   "version": "0.2.0",
   "description": "Portable git-based CLI to split monorepo diffs into independent PR branches",
   "type": "module",
